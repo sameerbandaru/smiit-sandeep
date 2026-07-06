@@ -48,6 +48,8 @@
   --color-ink2: var(--ink2);
   --color-ink3: var(--ink3);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-glow: var(--accent-glow);
   --color-surface: var(--surface);
   --color-bg: var(--bg);
   --color-line: var(--line);

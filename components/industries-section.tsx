@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BorderGlow from "@/components/ui/border-glow";
 
 const INDUSTRIES = [
   {
@@ -53,13 +54,22 @@ export default function IndustriesSection() {
             const isExpanded = expanded === i;
 
             return (
-              <div
+              <BorderGlow
                 key={industry.id}
-                onMouseEnter={() => setExpanded(i)}
-                className="relative rounded-2xl border border-line2 bg-surface overflow-hidden transition-all duration-[400ms] ease-in-out cursor-pointer"
+                className="transition-all duration-[400ms] ease-in-out cursor-pointer"
+                backgroundColor="#141414"
+                borderRadius={16}
+                glowColor="47 100 50"
+                colors={['#FFC700', '#FFE066', '#B8860B']}
+                glowRadius={36}
+                glowIntensity={1.2}
+                coneSpread={22}
                 style={{ flex: isExpanded ? "4 1 0%" : "3 1 0%" }}
               >
-                <div className="relative z-10 h-full flex flex-col p-5 md:p-6 min-h-[240px]">
+                <div
+                  onMouseEnter={() => setExpanded(i)}
+                  className="relative z-10 h-full flex flex-col p-5 md:p-6 min-h-[240px]"
+                >
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <span className="text-2xl md:text-3xl font-mono font-bold text-ink/5 leading-none">
                       {industry.number}
@@ -96,7 +106,7 @@ export default function IndustriesSection() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </BorderGlow>
             );
           })}
         </div>

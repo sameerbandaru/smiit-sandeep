@@ -44,7 +44,7 @@ const RESOURCES = [
 export default function FreeResourcesSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const swiperRef = useRef<SwiperType>();
+  const swiperRef = useRef<SwiperType | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {

@@ -3,6 +3,7 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import SplitText from "@/components/ui/split-text";
 
 const SERVICES = [
   {
@@ -172,12 +173,23 @@ export default function ServicesSection() {
           <span className="section-label block mb-4">Our practice</span>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <h2 className="text-4xl md:text-6xl font-sentient text-ink tracking-tight leading-display">
-                Services
-              </h2>
-              <p className="mt-3 text-base text-ink2 max-w-xl">
+              <SplitText
+                text="Services"
+                tag="h2"
+                className="text-4xl md:text-6xl font-sentient text-ink tracking-tight leading-display"
+                delay={60}
+                duration={0.9}
+                ease="power3.out"
+                splitType="chars"
+                from={{ opacity: 0, y: 48, rotateX: -30 }}
+                to={{ opacity: 1, y: 0, rotateX: 0 }}
+                threshold={0.2}
+                rootMargin="-60px"
+                textAlign="left"
+              />
+              {/* <p className="mt-3 text-base text-ink2 max-w-xl">
                 Ten capabilities. One practice. Zero compromise.
-              </p>
+              </p> */}
             </div>
             <p className="text-xs font-mono uppercase tracking-widest text-ink3">
               scroll to explore →
